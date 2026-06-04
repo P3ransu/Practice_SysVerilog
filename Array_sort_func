@@ -1,0 +1,19 @@
+`timescale 1ns / 1ps
+    module test_tb;
+  int array[9] = '{4, 7, 2, 5, 7, 1, 6, 3, 1};  
+  initial begin
+  array.sort();
+    $display ("sorted array        : %p", array);
+
+    array.rsort();
+    $display ("sorted in reverse %p", array);
+
+    array.reverse();
+    $display ("reverse the array(here should just be ascending)      : %p", array);
+
+    repeat(5)begin
+        array.shuffle();
+        $display ("Array shuffled : %p", array);
+    end
+    end
+endmodule 
